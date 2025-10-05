@@ -57,7 +57,7 @@ export function MIDIProvider({ children }: MIDIProviderProps) {
             inputName: input.name || 'Unknown'
           }
           
-          console.log('MIDI message from', input.name, e.data)
+          // console.log('MIDI message from', input.name, e.data)
           
           // Notify all subscribers
           messageCallbacks.current.forEach(callback => {
