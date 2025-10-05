@@ -4,13 +4,5 @@ import basicSsl from '@vitejs/plugin-basic-ssl'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), basicSsl()],
-
-  server: {
-    https: true as any,
-    proxy: {
-      // WebSocket (e.g., MQTT WS) → ws://localhost:9001
-      "/mqtt": { target: "ws://localhost:9001", ws: true },
-    },
-  },  
+  plugins: [react()],
 })

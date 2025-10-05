@@ -2,48 +2,25 @@ import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { WebMidi } from 'webmidi'
+import { useMQTT } from './providers/MQTTProvider'
+import { useMIDI } from './providers/MIDIProvider'
 
 function App() {
   const [count, setCount] = useState(0)
-  const [started, setStarted] = useState(false)
-  const [notes, setNotes] = useState<number[]>([])
+  // const [notes, setNotes] = useState<number[]>([])
+
+  const { isConnected, subscribeToMessages } = useMQTT()
+  const { isEnabled: midiEnabled, subscribeToMessages: subscribeToMIDIMessages } = useMIDI()
 
   useEffect(() => {
-    const startMidi = async () => {
-      await WebMidi.enable().catch((e) => {
-        console.error('WebMidi error', e)
-      })
-      console.warn('WebMidi enabled')
-      setStarted(true)
-    }
-    startMidi()
-
     console.log('count', count)
-  }, [])
-
-  useEffect(() => {
-    if (started) {
-      console.warn('started')
-      WebMidi.inputs.forEach(input => {
-        console.log('input', input)
-        input.addListener('midimessage', (e) => {
-          console.log('midimessage', e.data)
-          // setNotes(prev => [...prev, e.data[1]])
-        })
-      })
-    }
-    return () => {
-      WebMidi.inputs.forEach(input => {
-        input.removeListener('midimessage')
-      })
-    }
-  }, [started])
+  }, [count])
 
   return (
     <>
       <div>
-        {started ? <p style={{ color: 'green' }}>Started</p> : <p style={{ color: 'red' }}>Not started</p>}
+        {midiEnabled ? <p style={{ color: 'green' }}>MIDI Enabled</p> : <p style={{ color: 'red' }}>MIDI Not Enabled</p>}
+        {isConnected ? <p style={{ color: 'green' }}>MQTT Connected</p> : <p style={{ color: 'red' }}>MQTT Disconnected</p>}
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
